@@ -1,0 +1,647 @@
+Decision Tree Interview Questions with Answers (Complete Interview Guide)
+1. What is a Decision Tree?
+
+Answer:
+A Decision Tree is a supervised machine learning algorithm used for both classification and regression problems. It splits the dataset into smaller subsets based on feature values, creating a tree-like structure of decisions.
+
+2. Why is it called a Decision Tree?
+
+Answer:
+Because it resembles an upside-down tree where each internal node represents a decision, each branch represents an outcome, and each leaf node represents the final prediction.
+
+3. What are the main components of a Decision Tree?
+
+Answer:
+
+Root Node
+Decision Node
+Leaf Node
+Branch
+Splitting
+Pruning
+4. What is the Root Node?
+
+Answer:
+The topmost node containing the entire dataset before any split.
+
+5. What is a Decision Node?
+
+Answer:
+A node where the dataset is split based on a feature.
+
+6. What is a Leaf Node?
+
+Answer:
+The final node that gives the predicted class or value.
+
+7. What is Splitting?
+
+Answer:
+Splitting is dividing a dataset into subsets based on the best feature.
+
+8. What is Branching?
+
+Answer:
+The connection between parent and child nodes after splitting.
+
+9. What is Pruning?
+
+Answer:
+Pruning removes unnecessary branches to reduce overfitting and improve generalization.
+
+10. Why do we use Decision Trees?
+
+Answer:
+
+Easy to understand
+No feature scaling required
+Handles numerical and categorical data
+Works for classification and regression
+Feature selection happens automatically
+11. Which problems can Decision Trees solve?
+
+Answer:
+
+Classification
+Regression
+12. Is Decision Tree supervised or unsupervised?
+
+Answer:
+Supervised Learning.
+
+13. Which algorithms are used to build Decision Trees?
+
+Answer:
+
+ID3
+C4.5
+C5.0
+CART (Classification and Regression Tree)
+CHAID
+14. Which Decision Tree algorithm does Scikit-Learn use?
+
+Answer:
+CART Algorithm.
+
+15. What is CART?
+
+Answer:
+Classification And Regression Tree.
+It creates binary trees (2 branches).
+
+16. What is ID3?
+
+Answer:
+ID3 uses Information Gain to select the best feature.
+
+17. What is C4.5?
+
+Answer:
+An improved version of ID3 that uses Gain Ratio and supports continuous data.
+
+18. What is C5.0?
+
+Answer:
+An improved and faster version of C4.5.
+
+19. What is CHAID?
+
+Answer:
+Chi-square Automatic Interaction Detection. Mainly used in business analytics.
+
+20. How does a Decision Tree choose the best feature?
+
+Answer:
+It calculates impurity using:
+
+Gini Index
+Entropy
+Information Gain
+Gain Ratio
+Variance Reduction (Regression)
+21. What is Gini Index?
+
+Answer:
+Measures impurity in classification.
+
+Formula:
+Gini = 1 − Σ(Pi²)
+
+Lower Gini = Better Split.
+
+22. What is Entropy?
+
+Answer:
+Measures randomness.
+
+Formula:
+Entropy = -Σ Pi log₂(Pi)
+
+Lower entropy = Better split.
+
+23. What is Information Gain?
+
+Answer:
+Reduction in entropy after splitting.
+
+Formula:
+IG = Parent Entropy − Weighted Child Entropy
+
+Higher Information Gain = Better feature.
+
+24. What is Gain Ratio?
+
+Answer:
+Information Gain divided by Split Information.
+It reduces bias toward features with many categories.
+
+25. Which is faster: Gini or Entropy?
+
+Answer:
+Gini Index is faster because it doesn't use logarithms.
+
+26. Which criterion is used by default in Scikit-Learn?
+
+Answer:
+Gini Index.
+
+27. Can we use Entropy in Scikit-Learn?
+
+Answer:
+Yes.
+
+DecisionTreeClassifier(criterion='entropy')
+28. What is impurity?
+
+Answer:
+Impurity measures how mixed the classes are in a node.
+
+29. What is a pure node?
+
+Answer:
+A node containing only one class.
+
+Example:
+Yes Yes Yes Yes
+
+Entropy = 0
+
+30. What is Overfitting?
+
+Answer:
+The model memorizes training data and performs poorly on unseen data.
+
+31. Why do Decision Trees overfit?
+
+Answer:
+Because they continue splitting until every leaf is pure.
+
+32. How can you prevent overfitting?
+
+Answer:
+
+max_depth
+min_samples_split
+min_samples_leaf
+max_leaf_nodes
+Pruning
+33. What is Underfitting?
+
+Answer:
+Model is too simple to capture patterns.
+
+34. What is max_depth?
+
+Answer:
+Maximum depth of the tree.
+
+35. What is min_samples_split?
+
+Answer:
+Minimum samples required to split a node.
+
+36. What is min_samples_leaf?
+
+Answer:
+Minimum samples required in a leaf.
+
+37. What is max_leaf_nodes?
+
+Answer:
+Maximum number of leaf nodes allowed.
+
+38. What is Cost Complexity Pruning?
+
+Answer:
+A pruning technique using ccp_alpha to remove weak branches.
+
+39. What is ccp_alpha?
+
+Answer:
+Controls pruning strength.
+
+Higher alpha → Smaller tree.
+
+40. Does Decision Tree require feature scaling?
+
+Answer:
+No.
+
+41. Does Decision Tree require normalization?
+
+Answer:
+No.
+
+42. Does Decision Tree require standardization?
+
+Answer:
+No.
+
+43. Can Decision Trees handle missing values?
+
+Answer:
+Scikit-Learn cannot directly handle missing values; they should be imputed first.
+
+44. Can Decision Trees handle categorical variables?
+
+Answer:
+Yes, but in Scikit-Learn they usually need encoding (e.g., One-Hot or Label Encoding).
+
+45. Can Decision Trees handle numerical features?
+
+Answer:
+Yes.
+
+46. What evaluation metrics are used?
+
+Answer:
+Classification:
+
+Accuracy
+Precision
+Recall
+F1 Score
+ROC-AUC
+
+Regression:
+
+MAE
+MSE
+RMSE
+R² Score
+47. What are the advantages of Decision Trees?
+
+Answer:
+
+Easy to understand
+Easy visualization
+No scaling required
+Handles nonlinear relationships
+Automatic feature selection
+Fast prediction
+48. What are the disadvantages?
+
+Answer:
+
+Overfitting
+Unstable (small data changes can create different trees)
+Lower accuracy than ensembles in many cases
+Biased toward dominant classes if data is imbalanced
+49. What is the time complexity?
+
+Answer:
+Training: O(n × m × log n) (approx.)
+
+Prediction: O(tree depth)
+
+Where:
+
+n = samples
+m = features
+50. Why is Decision Tree called a Greedy Algorithm?
+
+Answer:
+Because it chooses the best split at each node based on current information without considering future splits.
+
+51. Can Decision Trees solve nonlinear problems?
+
+Answer:
+Yes.
+
+52. Is Decision Tree a parametric model?
+
+Answer:
+No. It is a non-parametric model.
+
+53. What is the difference between Decision Tree Classification and Regression?
+
+Answer:
+
+Classification	Regression
+Predicts classes	Predicts continuous values
+Uses Gini/Entropy	Uses Variance Reduction/MSE
+Output is category	Output is numeric
+54. Difference between Gini and Entropy?
+Gini	Entropy
+Faster	Slower
+Uses squared probabilities	Uses logarithms
+Default in Scikit-Learn	Optional
+Less computationally expensive	More computationally expensive
+55. Difference between ID3 and CART?
+ID3	CART
+Multi-way splits	Binary splits
+Uses Information Gain	Uses Gini (classification)
+Classification only	Classification & Regression
+56. What are important hyperparameters?
+
+Answer:
+
+criterion
+splitter
+max_depth
+min_samples_split
+min_samples_leaf
+max_features
+max_leaf_nodes
+random_state
+ccp_alpha
+57. Explain the criterion parameter.
+
+Answer:
+Determines the function used to measure split quality.
+
+"gini"
+"entropy"
+"log_loss" (newer versions)
+58. Explain the splitter parameter.
+
+Answer:
+
+"best" → Best split
+"random" → Random split
+59. What is random_state?
+
+Answer:
+Ensures reproducible results by fixing the random seed.
+
+60. Why are Decision Trees popular?
+
+Answer:
+They are easy to interpret, require little preprocessing, work for both classification and regression, and form the foundation of powerful ensemble methods like Random Forest and Gradient Boosting.
+1. What is Pre-Pruning?
+
+Answer:
+Pre-pruning (Early Stopping) stops the Decision Tree from growing before it becomes too complex.
+
+Instead of allowing the tree to grow fully, we restrict its growth using hyperparameters.
+
+Common Pre-Pruning Parameters
+
+max_depth
+min_samples_split
+min_samples_leaf
+max_leaf_nodes
+max_features
+min_impurity_decrease
+
+Advantages
+
+Reduces overfitting
+Faster training
+Smaller tree
+Lower memory usage
+
+Disadvantages
+
+May stop too early
+Can cause underfitting
+2. What is Post-Pruning?
+
+Answer:
+Post-pruning allows the Decision Tree to grow completely first, then removes branches that do not improve performance on unseen data.
+
+The most common method is Cost Complexity Pruning (CCP).
+
+In Scikit-Learn:
+
+DecisionTreeClassifier(ccp_alpha=0.01)
+
+Advantages
+
+Produces a better generalized model
+Usually gives higher accuracy than pre-pruning
+Reduces overfitting
+
+Disadvantages
+
+More computationally expensive
+Requires building the full tree first
+3. Difference Between Pre-Pruning and Post-Pruning
+Pre-Pruning	Post-Pruning
+Stops tree early	Removes branches after full tree is built
+Faster	Slower
+Less computation	More computation
+May underfit	Usually generalizes better
+Uses max_depth, min_samples_split, etc.	Uses ccp_alpha (Cost Complexity Pruning)
+4. What is Cost Complexity Pruning?
+
+Answer:
+Cost Complexity Pruning removes branches that add little predictive value by balancing tree accuracy and complexity.
+
+Formula:
+
+Cost = Error + α × Number of Leaf Nodes
+
+Small α → Larger tree
+Large α → Smaller tree
+5. Why is Decision Tree called a Greedy Algorithm?
+
+Answer:
+Because it chooses the best split at the current node without considering whether that choice will lead to the globally optimal tree.
+
+6. Why doesn't Decision Tree require Feature Scaling?
+
+Answer:
+Decision Trees split data based on feature values and thresholds (e.g., Age < 30), not on distances. Therefore, scaling does not change the order of values or the chosen splits.
+
+7. Why does Decision Tree overfit easily?
+
+Answer:
+A Decision Tree can keep splitting until every leaf is nearly pure, capturing noise and outliers instead of the underlying pattern.
+
+8. Why is Decision Tree considered a Non-Parametric Algorithm?
+
+Answer:
+Because it does not assume any predefined functional relationship or distribution between input features and the target.
+
+9. Can Decision Trees capture Non-Linear Relationships?
+
+Answer:
+Yes. By making multiple hierarchical splits, Decision Trees can model complex non-linear decision boundaries.
+
+10. What is Recursive Binary Splitting?
+
+Answer:
+It is the process of repeatedly selecting the best feature and threshold to split the data into two groups until a stopping criterion is reached.
+
+11. What is Binary Splitting?
+
+Answer:
+Each node is divided into exactly two child nodes. CART uses binary splitting.
+
+Example:
+
+Age < 30?
+      /     \
+   Yes       No
+12. What happens if max_depth=None?
+
+Answer:
+The tree continues growing until all leaves are pure or no further valid splits are possible, increasing the risk of overfitting.
+
+13. What happens if max_depth=1?
+
+Answer:
+Only one split is allowed, producing a very simple tree (often called a decision stump), which may underfit.
+
+14. What happens if min_samples_split is very large?
+
+Answer:
+Many nodes will not split, resulting in a smaller tree and a higher chance of underfitting.
+
+15. What happens if min_samples_leaf is large?
+
+Answer:
+Each leaf must contain many samples, making predictions smoother and reducing overfitting.
+
+16. Why does CART use Gini instead of Entropy by default?
+
+Answer:
+Gini Index is computationally faster because it avoids logarithmic calculations, while often producing similar results to Entropy.
+
+17. When should you use Entropy instead of Gini?
+
+Answer:
+When you want a more information-theoretic measure of impurity or when slight differences in split selection may matter. In practice, both usually perform similarly.
+
+18. How are continuous features handled?
+
+Answer:
+The algorithm searches for the best threshold (e.g., Salary ≤ 50,000) that maximizes impurity reduction.
+
+19. How are categorical features handled?
+
+Answer:
+They are split based on category values. In Scikit-Learn, categorical variables generally need to be encoded before training.
+
+20. Can Decision Trees handle outliers?
+
+Answer:
+Generally yes. Since splits depend on thresholds rather than distances, Decision Trees are less sensitive to outliers than algorithms like KNN or Linear Regression. Extreme outliers can still influence split selection.
+
+21. Can Decision Trees handle multicollinearity?
+
+Answer:
+Yes. Multicollinearity is usually not a major issue because the tree selects one feature at a time for splitting.
+
+22. What happens if two features have the same Information Gain?
+
+Answer:
+The implementation uses its tie-breaking rules (which may depend on feature order or internal implementation). Either feature may be selected.
+
+23. How do you interpret feature importance?
+
+Answer:
+Feature importance measures the total reduction in impurity contributed by each feature across all splits. Features with larger impurity reductions are considered more important.
+
+24. How do you visualize a Decision Tree?
+
+Answer:
+Using Scikit-Learn:
+
+from sklearn.tree import plot_tree
+
+plot_tree(model, filled=True)
+
+or export with Graphviz.
+
+25. How do you extract Decision Rules?
+
+Answer:
+Each path from the root node to a leaf node forms an IF-THEN rule.
+
+Example:
+
+IF Age < 30
+AND Salary > 50000
+
+THEN Approve Loan
+26. Why are Decision Trees unstable?
+
+Answer:
+A small change in the training data can produce a different sequence of splits, leading to a very different tree structure.
+
+27. How does Random Forest solve Decision Tree limitations?
+
+Answer:
+Random Forest trains many Decision Trees on different bootstrap samples and random subsets of features, then combines their predictions. This reduces variance and overfitting.
+
+28. How does Gradient Boosting differ from Decision Trees?
+
+Answer:
+A single Decision Tree is a standalone model. Gradient Boosting builds many shallow trees sequentially, where each tree corrects the errors of the previous ones.
+
+29. What is a Decision Stump?
+
+Answer:
+A Decision Tree with only one split (max_depth=1). It is commonly used as the weak learner in boosting algorithms such as AdaBoost.
+
+30. Explain Bias-Variance Tradeoff in Decision Trees.
+
+Answer:
+
+A very shallow tree has high bias and may underfit.
+A very deep tree has high variance and may overfit.
+The goal is to find a balanced tree that generalizes well.
+Coding Interview Questions
+Q31. How do you create a Decision Tree in Scikit-Learn?
+from sklearn.tree import DecisionTreeClassifier
+
+model = DecisionTreeClassifier(
+    criterion='gini',
+    max_depth=5,
+    random_state=42
+)
+
+model.fit(X_train, y_train)
+Q32. How do you evaluate a Decision Tree?
+from sklearn.metrics import accuracy_score
+
+y_pred = model.predict(X_test)
+
+accuracy_score(y_test, y_pred)
+Q33. How do you find Feature Importance?
+model.feature_importances_
+Q34. How do you avoid Overfitting?
+
+Answer:
+
+Set max_depth
+Increase min_samples_leaf
+Increase min_samples_split
+Use ccp_alpha
+Perform cross-validation
+Tune hyperparameters with GridSearchCV or RandomizedSearchCV
+Q35. Which hyperparameters should you tune?
+
+Answer:
+
+criterion
+splitter
+max_depth
+min_samples_split
+min_samples_leaf
+max_features
+max_leaf_nodes
+ccp_alpha
+random_state
